@@ -19,12 +19,14 @@ Thumbs.db
 *.swp
 *~
 
-# Python (cuando arranquemos la API)
+# Python / API
 __pycache__/
 *.pyc
 .venv/
 venv/
 .env
+*.db
+*.db-journal
 
 # Node (mermaid-cli local, si llega a aparecer)
 node_modules/
