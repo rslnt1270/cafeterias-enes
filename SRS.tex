@@ -5,7 +5,7 @@
 %  Versión: 0.1 (borrador)  ·  Fecha: 24 de mayo de 2026
 % =====================================================================
 
-\documentclass[12pt,letterpaper]{article}
+\documentclass[11pt,letterpaper]{article}
 
 % --- Codificación e idioma ---
 \usepackage[utf8]{inputenc}
@@ -23,7 +23,12 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{microtype}
 \usepackage{setspace}
-\onehalfspacing
+\setstretch{1.10}
+% Compactar separaciones verticales entre títulos y párrafos
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\setlength{\parskip}{2pt}
 
 % --- Tablas, listas, gráficos ---
 \usepackage{booktabs}
@@ -213,14 +218,7 @@ La Sección~\ref{sec:descripcion} ofrece una visión general del Sistema, sus us
 
 \subsection{Perspectiva del producto}
 
-El Sistema se compone de tres piezas principales que interactúan a través de HTTPS: una \textbf{PWA} (Progressive Web App) que se abre al escanear el QR, una \textbf{API REST} desarrollada en \emph{FastAPI} que concentra la lógica de negocio, y una base de datos \textbf{PostgreSQL} que persiste catálogos, encuestas, respuestas y bitácoras. Las autoridades académicas acceden al mismo backend mediante un panel web autenticado. El diagrama de la Sección~\ref{sec:diagramas} ilustra esta arquitectura.
-
-\begin{verbatim}
-    Alumno (movil) --escanea QR--> PWA --> API REST (FastAPI) --> PostgreSQL
-                                            ^
-                                            |
-                                Autoridad / Admin (panel web con JWT)
-\end{verbatim}
+El Sistema se compone de tres piezas que interactúan vía HTTPS: una \textbf{PWA} que se abre al escanear el QR, una \textbf{API REST} en \emph{FastAPI} con la lógica de negocio, y una base \textbf{PostgreSQL}. Las autoridades acceden al mismo backend desde un panel web autenticado. La arquitectura detallada se muestra en la Sección~\ref{sec:diagramas}.
 
 \subsection{Funciones principales del sistema}
 
@@ -259,7 +257,7 @@ El Sistema se compone de tres piezas principales que interactúan a través de H
   \item Toda comunicación cliente-servidor se realizará por \textbf{HTTPS}.
   \item El código fuente se versionará en un repositorio \textbf{Git} alojado en \textbf{GitHub}, conforme al punto 6 de \texttt{PROYECTO\_FINAL.md}.
   \item El Sistema se entrega como prototipo funcional de despliegue local o en servidor de la ENES; no se contempla despliegue en infraestructura comercial de pago para esta versión.
-  \item La metodología de desarrollo adoptada es \textbf{Scrum adaptado} a un equipo de tres integrantes, con \emph{sprints} cortos hasta el 1 de junio de 2026 (fecha de entrega).
+  \item La metodología de desarrollo adoptada es el \textbf{Modelo en Cascada} (ver documento \texttt{METODOLOGIA.pdf}), por su ajuste natural al flujo de entregables secuenciales del curso y al tamaño del equipo.
 \end{itemize}
 
 \subsection{Suposiciones y dependencias}
@@ -496,8 +494,6 @@ Cualquier modificación posterior a este documento se registrará en la siguient
   \textbf{Fecha} & \textbf{Sección afectada} & \textbf{Cambio} & \textbf{Autor} & \textbf{Aprobado por} \\
   \midrule
   \endhead
-   & & & & \\
-   & & & & \\
    & & & & \\
   \bottomrule
 \end{longtable}

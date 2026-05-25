@@ -106,14 +106,7 @@ La Sección 2 ofrece una visión general del Sistema, sus usuarios y restriccion
 
 ## 2.1 Perspectiva del producto
 
-El Sistema se compone de tres piezas principales que interactúan a través de HTTPS: una **PWA** (Progressive Web App) que se abre al escanear el QR, una **API REST** desarrollada en *FastAPI* que concentra la lógica de negocio, y una base de datos **PostgreSQL** que persiste catálogos, encuestas, respuestas y bitácoras. Las autoridades académicas acceden al mismo backend mediante un panel web autenticado.
-
-```text
-    Alumno (movil) --escanea QR--> PWA --> API REST (FastAPI) --> PostgreSQL
-                                            ^
-                                            |
-                                Autoridad / Admin (panel web con JWT)
-```
+El Sistema se compone de tres piezas que interactúan vía HTTPS: una **PWA** que se abre al escanear el QR, una **API REST** en *FastAPI* con la lógica de negocio, y una base **PostgreSQL**. Las autoridades acceden al mismo backend desde un panel web autenticado. La arquitectura detallada se muestra en la Sección 5.
 
 ## 2.2 Funciones principales del sistema
 
@@ -144,7 +137,7 @@ El Sistema se compone de tres piezas principales que interactúan a través de H
 - Toda comunicación cliente-servidor se realizará por **HTTPS**.
 - El código fuente se versionará en un repositorio **Git** alojado en **GitHub**, conforme al punto 6 de `PROYECTO_FINAL.md`.
 - El Sistema se entrega como prototipo funcional de despliegue local o en servidor de la ENES; no se contempla despliegue en infraestructura comercial de pago para esta versión.
-- La metodología de desarrollo adoptada es **Scrum adaptado** a un equipo de tres integrantes, con *sprints* cortos hasta el 1 de junio de 2026 (fecha de entrega).
+- La metodología de desarrollo adoptada es el **Modelo en Cascada** (ver documento `METODOLOGIA.pdf`), por su ajuste natural al flujo de entregables secuenciales del curso y al tamaño del equipo.
 
 ## 2.5 Suposiciones y dependencias
 
@@ -361,8 +354,6 @@ Cualquier modificación posterior a este documento se registrará en la siguient
 
 | Fecha | Sección afectada | Cambio | Autor | Aprobado por |
 |---|---|---|---|---|
-|   |   |   |   |   |
-|   |   |   |   |   |
 |   |   |   |   |   |
 
 ---
