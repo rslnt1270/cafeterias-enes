@@ -1,0 +1,30 @@
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# Editores / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Python (cuando arranquemos la API)
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Node (mermaid-cli local, si llega a aparecer)
+node_modules/

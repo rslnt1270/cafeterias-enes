@@ -1,0 +1,29 @@
+---
+title: Diagrama de Despliegue — Sistema de Gestión de Cafeterías
+---
+flowchart TB
+    subgraph Movil["Dispositivo del Alumno"]
+        BR["Navegador móvil<br/>(PWA)"]
+    end
+
+    subgraph Cliente_Admin["Estación de trabajo<br/>Autoridad/Admin"]
+        DESK["Navegador desktop"]
+    end
+
+    subgraph Servidor_ENES["Servidor ENES Morelia"]
+        NGINX["nginx<br/>(reverse proxy + TLS)"]
+        UVI["Uvicorn + Gunicorn<br/>(workers)"]
+        APP["Aplicación FastAPI<br/>Python 3.11"]
+    end
+
+    subgraph Datos["Servidor de datos"]
+        PG[("PostgreSQL 15")]
+        BACK["Backups<br/>(snapshot diario)"]
+    end
+
+    BR -- HTTPS --> NGINX
+    DESK -- HTTPS --> NGINX
+    NGINX -- "HTTP local" --> UVI
+    UVI --> APP
+    APP -- "SQL / TCP" --> PG
+    PG -. snapshot .-> BACK

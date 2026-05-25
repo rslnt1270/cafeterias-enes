@@ -1,0 +1,32 @@
+---
+title: Diagrama de Componentes — Sistema de Gestión de Cafeterías
+---
+flowchart TB
+    subgraph Cliente
+        PWA["PWA Alumno<br/>(navegador móvil)"]
+        Admin["Panel Autoridad/Admin<br/>(navegador web)"]
+    end
+
+    subgraph Servidor["Servidor de aplicación"]
+        API["API REST<br/>FastAPI (Python 3.11)"]
+        AUTH["Módulo Auth<br/>JWT + bcrypt"]
+        QR["Módulo QR<br/>(generación de códigos)"]
+        REP["Módulo Reportes<br/>(PDF / CSV)"]
+        AUD["Módulo Auditoría"]
+    end
+
+    subgraph Datos
+        DB[("PostgreSQL 15")]
+    end
+
+    PWA -. HTTPS .-> API
+    Admin -. "HTTPS + JWT" .-> API
+    API --> AUTH
+    API --> QR
+    API --> REP
+    API --> AUD
+    AUTH --> DB
+    QR --> DB
+    REP --> DB
+    AUD --> DB
+    API --> DB

@@ -1,0 +1,53 @@
+---
+title: Diagrama Entidad-Relación — Sistema de Gestión de Cafeterías
+---
+erDiagram
+    CAFETERIA ||--o{ MENU : "ofrece"
+    MENU ||--|| ENCUESTA : "genera"
+    ENCUESTA ||--o{ RESPUESTA : "recibe"
+    USUARIO ||--o{ AUDITORIA : "ejecuta"
+
+    CAFETERIA {
+        int id PK
+        string nombre
+        string ubicacion
+        bool activo
+    }
+    MENU {
+        int id PK
+        int cafeteria_id FK
+        date fecha
+        string descripcion
+    }
+    ENCUESTA {
+        int id PK
+        int menu_id FK
+        datetime fecha_emision
+        string qr_token UK
+        bool activo
+    }
+    RESPUESTA {
+        int id PK
+        int encuesta_id FK
+        int sabor
+        int porcion
+        int higiene
+        int atencion
+        string comentario
+        datetime timestamp
+        string device_hash
+    }
+    USUARIO {
+        int id PK
+        string nombre
+        string email UK
+        string password_hash
+        string rol
+    }
+    AUDITORIA {
+        int id PK
+        int usuario_id FK
+        string accion
+        string recurso
+        datetime timestamp
+    }

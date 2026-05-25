@@ -1,0 +1,68 @@
+---
+title: Diagrama de Clases — Sistema de Gestión de Cafeterías
+---
+classDiagram
+    class Cafeteria {
+        +int id
+        +string nombre
+        +string ubicacion
+        +bool activo
+        +listarMenus() List~Menu~
+        +activar() void
+        +desactivar() void
+    }
+    class Menu {
+        +int id
+        +Date fecha
+        +string descripcion
+        +Cafeteria cafeteria
+        +crearEncuesta() Encuesta
+    }
+    class Encuesta {
+        +int id
+        +Datetime fecha_emision
+        +string qr_token
+        +bool activo
+        +Menu menu
+        +generarQR() Bytes
+        +cerrar() void
+    }
+    class Respuesta {
+        +int id
+        +int sabor
+        +int porcion
+        +int higiene
+        +int atencion
+        +string comentario
+        +Datetime timestamp
+        +string device_hash
+        +Encuesta encuesta
+        +promedio() float
+    }
+    class Usuario {
+        +int id
+        +string nombre
+        +string email
+        +string password_hash
+        +Rol rol
+        +autenticar(password) bool
+        +emitirJWT() string
+    }
+    class Auditoria {
+        +int id
+        +Usuario usuario
+        +string accion
+        +string recurso
+        +Datetime timestamp
+    }
+    class Rol {
+        <<enumeration>>
+        AUTORIDAD
+        ADMINISTRADOR
+    }
+
+    Cafeteria "1" --> "*" Menu : ofrece
+    Menu "1" --> "1" Encuesta : genera
+    Encuesta "1" --> "*" Respuesta : recibe
+    Usuario "1" --> "*" Auditoria : registra
+    Usuario --> Rol

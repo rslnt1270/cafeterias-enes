@@ -1,0 +1,578 @@
+% =====================================================================
+%  Especificación de Requerimientos de Software (SRS)
+%  Sistema de Gestión de Cafeterías con QR — ENES Morelia, UNAM
+%  Curso: Administración de Proyectos
+%  Versión: 0.1 (borrador)  ·  Fecha: 24 de mayo de 2026
+% =====================================================================
+
+\documentclass[12pt,letterpaper]{article}
+
+% --- Codificación e idioma ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Nota: no se carga babel-spanish porque la instalación local de TeX Live es
+% mínima. Se sobreescriben las cadenas que aparecen en el documento.
+\renewcommand{\contentsname}{Índice general}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\appendixname}{Anexo}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+
+% --- Geometría y tipografía ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\onehalfspacing
+
+% --- Tablas, listas, gráficos ---
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+% --- Color y cajas para plantillas de requerimientos ---
+\usepackage{xcolor}
+% Caja ligera (sólo núcleo LaTeX) — permite cortes de página, no requiere tcolorbox.
+\newenvironment{reqbox}{%
+  \par\vspace{6pt}%
+  \noindent\rule{\linewidth}{0.6pt}\par\vspace{3pt}%
+  \begingroup\leftskip=6pt\rightskip=6pt%
+}{%
+  \par\endgroup\vspace{3pt}%
+  \noindent\rule{\linewidth}{0.6pt}\par\vspace{6pt}%
+}
+
+% --- Diagramas vectoriales embebidos ---
+\usepackage{tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta,fit,backgrounds}
+
+% --- Encabezado y pie ---
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small SRS — Cafeterías ENES Morelia}
+\fancyhead[R]{\small v0.1}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+% --- Hipervínculos (cargar al final) ---
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=blue]{hyperref}
+
+% --- Caja reusable para Requerimientos Funcionales ---
+% Uso: \reqfunc{ID}{Nombre}{Descripción}{Actor}{Entradas}{Proceso}{Salidas}{Prioridad}
+\newcommand{\reqfunc}[8]{%
+  \begin{reqbox}
+    \textbf{ID:} #1 \quad\textbf{Prioridad:} #8\\[2pt]
+    \textbf{Nombre:} #2\\[2pt]
+    \textbf{Descripción:} #3\\[2pt]
+    \textbf{Actor:} #4\\[2pt]
+    \textbf{Entradas:} #5\\[2pt]
+    \textbf{Proceso:} #6\\[2pt]
+    \textbf{Salidas:} #7
+  \end{reqbox}
+  \vspace{4pt}
+}
+
+% =====================================================================
+\begin{document}
+
+% ---------------------------------------------------------------------
+%  PORTADA
+% ---------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \fbox{\parbox[c][3cm][c]{3cm}{\centering\small Escudo\\ ENES /\\ UNAM}}
+  \vspace{1.2cm}
+
+  {\large\scshape Universidad Nacional Autónoma de México}\\[2pt]
+  {\large\scshape Escuela Nacional de Estudios Superiores --- Unidad Morelia}\\[18pt]
+
+  \rule{\linewidth}{0.6pt}\\[10pt]
+  {\Large\bfseries Especificación de Requerimientos de Software}\\[6pt]
+  {\large Sistema de Gestión de Cafeterías con Encuestas QR}\\[4pt]
+  \rule{\linewidth}{0.6pt}\\[24pt]
+
+  \begin{tabular}{rl}
+    \textbf{Curso:}        & Administración de Proyectos (Desarrollo de Software) \\
+    \textbf{Profesor:}     & [Nombre del profesor del curso] \\
+    \textbf{Semestre:}     & 2026-2 \\
+    \textbf{Fecha:}        & 24 de mayo de 2026 \\
+    \textbf{Versión:}      & 0.1 (borrador para revisión interna) \\
+  \end{tabular}
+
+  \vspace{30pt}
+  \textbf{Equipo de desarrollo:}\\[6pt]
+  \begin{tabular}{ll}
+    Mijangos Pimienta, Pablo Adolfo      & Cuenta: [Núm.\ cuenta] \\
+    Ortega Mendoza, Roman Yair           & Cuenta: 316197595 \\
+    Humberto [Apellido Apellido]         & Cuenta: [Núm.\ cuenta] \\
+  \end{tabular}
+
+  \vfill
+  {\small Documento elaborado siguiendo la plantilla \textsc{IEEE 830 / IEEE 29148}.}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+%  HISTORIAL DE VERSIONES
+% ---------------------------------------------------------------------
+\section*{Historial de versiones}
+\addcontentsline{toc}{section}{Historial de versiones}
+
+\begin{longtable}{p{1.5cm} p{3cm} p{4.5cm} p{5cm}}
+  \toprule
+  \textbf{Versión} & \textbf{Fecha} & \textbf{Autor} & \textbf{Descripción} \\
+  \midrule
+  \endhead
+  0.1 & 2026-05-24 & Equipo de desarrollo & Versión inicial --- borrador para revisión interna. \\
+  1.0 & [pendiente] & [pendiente]           & Primera versión aprobada por el equipo y el profesor. \\
+  \bottomrule
+\end{longtable}
+
+\newpage
+
+% ---------------------------------------------------------------------
+%  TABLA DE CONTENIDO
+% ---------------------------------------------------------------------
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Introducción}
+% =====================================================================
+
+\subsection{Propósito del documento}
+
+Este documento describe de forma detallada los requerimientos del \textbf{Sistema de Gestión de Cafeterías con Encuestas QR} (en adelante, el \emph{Sistema}) para la Escuela Nacional de Estudios Superiores, Unidad Morelia, de la UNAM. Su finalidad es definir, sin ambigüedad, qué debe hacer el Sistema y bajo qué restricciones debe operar, de modo que sirva como referencia común para:
+
+\begin{itemize}[leftmargin=*]
+  \item El equipo de desarrollo, durante el diseño, la implementación y las pruebas.
+  \item El profesor titular del curso \emph{Administración de Proyectos}, como base de evaluación.
+  \item Las autoridades académicas de la ENES Morelia, en su carácter de \emph{stakeholders} y usuarios finales del módulo de reportes.
+  \item Cualquier persona que se incorpore al proyecto en fases posteriores (mantenimiento o ampliación).
+\end{itemize}
+
+\subsection{Alcance del sistema}
+
+El Sistema permitirá a los alumnos de la ENES Morelia registrar, de forma anónima y desde su dispositivo móvil, su nivel de satisfacción respecto al menú servido en cualquiera de las seis (6) cafeterías activas del campus. El registro se realiza al escanear un código \textbf{QR} colocado en cada establecimiento, lo cual abre un formulario breve. La información agregada se pone a disposición de las autoridades académicas a través de un panel de reportes, para sustentar decisiones de asignación, renovación o mejora del servicio de cafeterías.
+
+\textbf{Cafeterías incluidas en el alcance:} Aithana, Fresno, Azul y Oro, CSAM, Kiosko 1, Kiosko 2.
+
+\textbf{Quedan fuera del alcance} de esta versión del Sistema:
+\begin{itemize}[leftmargin=*]
+  \item Procesos de pago dentro de las cafeterías.
+  \item Toma o gestión de pedidos.
+  \item Gestión de inventario o de proveedores de las cafeterías.
+  \item Integración con sistemas escolares (SIAE u otros) más allá de la autenticación administrativa.
+\end{itemize}
+
+\subsection{Definiciones, acrónimos y abreviaturas}
+
+\begin{longtable}{p{3.2cm} p{11cm}}
+  \toprule
+  \textbf{Término} & \textbf{Definición} \\
+  \midrule
+  \endhead
+  Alumno              & Estudiante inscrito en la ENES Morelia que utiliza una cafetería del campus y responde la encuesta de satisfacción de forma anónima. \\
+  Autoridad           & Funcionario académico-administrativo con permiso de lectura sobre reportes consolidados (jefatura de servicios escolares u homólogo). \\
+  Administrador       & Usuario con permisos elevados para gestionar el catálogo de cafeterías, menús y cuentas de autoridad. \\
+  Cafetería           & Cada uno de los seis (6) servicios de comida activos en el campus. \\
+  Menú del día        & Conjunto de platillos ofrecidos por una cafetería en una fecha determinada. \\
+  QR                  & \emph{Quick Response code}. Código de matriz bidimensional impreso en la cafetería; al escanearse abre el formulario. \\
+  Encuesta            & Instancia de formulario asociada a un \emph{Menú del día}, identificada por un \emph{survey\_id} único. \\
+  Respuesta           & Conjunto de calificaciones y comentario que un Alumno deposita para una Encuesta. \\
+  SRS                 & \emph{Software Requirements Specification}. Este documento. \\
+  API                 & Interfaz de programación de aplicaciones (en este Sistema, REST sobre HTTPS). \\
+  PWA                 & \emph{Progressive Web App}. Aplicación web instalable en dispositivos móviles. \\
+  JWT                 & \emph{JSON Web Token}. Mecanismo de sesión para usuarios autenticados. \\
+  RF                  & Requerimiento Funcional. \\
+  RNF                 & Requerimiento No Funcional. \\
+  IEEE 830 / 29148    & Estándares de la \emph{IEEE} para especificación de requerimientos de software. \\
+  \bottomrule
+\end{longtable}
+
+\subsection{Referencias}
+
+\begin{itemize}[leftmargin=*]
+  \item IEEE Std 29148-2018 --- \emph{Systems and Software Engineering --- Life cycle processes --- Requirements engineering}.
+  \item IEEE Std 830-1998 --- \emph{Recommended Practice for Software Requirements Specifications}.
+  \item Material de curso: \texttt{PROYECTO\_FINAL.md}, \texttt{1\_temario.md}, \texttt{U3\_T1.md}, \texttt{T\'ecnicas\_Requerimientos.md}, \texttt{Diagrama de Componentes.md}.
+\end{itemize}
+
+\subsection{Visión general del documento}
+
+La Sección~\ref{sec:descripcion} ofrece una visión general del Sistema, sus usuarios y restricciones. La Sección~\ref{sec:rf} enumera los requerimientos funcionales y la Sección~\ref{sec:rnf} los no funcionales. La Sección~\ref{sec:diagramas} contiene los diagramas de casos de uso y de arquitectura. La Sección~\ref{sec:datos} describe el modelo de datos. La Sección~\ref{sec:aceptacion} fija los criterios de aceptación. Las secciones~\ref{sec:cambios} y~\ref{sec:aprobacion} establecen la gestión de cambios y la aprobación formal del documento. Los anexos reproducen la plantilla rápida de requerimientos, el instrumento de la encuesta diagnóstica y la bitácora de observación directa.
+
+% =====================================================================
+\section{Descripción general del sistema}\label{sec:descripcion}
+% =====================================================================
+
+\subsection{Perspectiva del producto}
+
+El Sistema se compone de tres piezas principales que interactúan a través de HTTPS: una \textbf{PWA} (Progressive Web App) que se abre al escanear el QR, una \textbf{API REST} desarrollada en \emph{FastAPI} que concentra la lógica de negocio, y una base de datos \textbf{PostgreSQL} que persiste catálogos, encuestas, respuestas y bitácoras. Las autoridades académicas acceden al mismo backend mediante un panel web autenticado. El diagrama de la Sección~\ref{sec:diagramas} ilustra esta arquitectura.
+
+\begin{verbatim}
+    Alumno (movil) --escanea QR--> PWA --> API REST (FastAPI) --> PostgreSQL
+                                            ^
+                                            |
+                                Autoridad / Admin (panel web con JWT)
+\end{verbatim}
+
+\subsection{Funciones principales del sistema}
+
+\begin{itemize}[leftmargin=*]
+  \item Gestión del catálogo de las seis (6) cafeterías del campus.
+  \item Registro diario del menú servido por cada cafetería.
+  \item Emisión y rotación de códigos QR (uno fijo por cafetería y uno dinámico por menú del día).
+  \item Captura anónima de la respuesta del alumno sobre el menú del día.
+  \item Control de duplicados por dispositivo/sesión.
+  \item Autenticación de autoridades y administradores.
+  \item Tablero y reportes consolidados de satisfacción.
+  \item Exportación de reportes en formato PDF y CSV.
+  \item Alertas configurables por umbral de satisfacción.
+  \item Registro de auditoría de acciones administrativas.
+\end{itemize}
+
+\subsection{Características de los usuarios}
+
+\begin{longtable}{p{3.5cm} p{8.3cm} p{2.5cm}}
+  \toprule
+  \textbf{Tipo de usuario} & \textbf{Descripción} & \textbf{Nivel técnico} \\
+  \midrule
+  \endhead
+  Alumno         & Estudiante de la ENES que escanea el QR de la cafetería y responde la encuesta de forma anónima desde su smartphone. & Bajo \\
+  Autoridad      & Personal académico-administrativo autorizado para consultar reportes y descargarlos. & Medio \\
+  Administrador  & Persona encargada de cargar el catálogo de cafeterías, los menús del día y las cuentas de Autoridad. & Medio--Alto \\
+  \bottomrule
+\end{longtable}
+
+\subsection{Restricciones del sistema}
+
+\begin{itemize}[leftmargin=*]
+  \item El \emph{backend} se desarrollará en \textbf{Python 3.11 o superior} utilizando el framework \textbf{FastAPI}.
+  \item La base de datos será \textbf{PostgreSQL 15} o superior.
+  \item El \emph{frontend} para el alumno será una \textbf{PWA} accesible desde cualquier navegador móvil moderno, sin requerir instalación obligatoria desde tienda.
+  \item Toda comunicación cliente-servidor se realizará por \textbf{HTTPS}.
+  \item El código fuente se versionará en un repositorio \textbf{Git} alojado en \textbf{GitHub}, conforme al punto 6 de \texttt{PROYECTO\_FINAL.md}.
+  \item El Sistema se entrega como prototipo funcional de despliegue local o en servidor de la ENES; no se contempla despliegue en infraestructura comercial de pago para esta versión.
+  \item La metodología de desarrollo adoptada es \textbf{Scrum adaptado} a un equipo de tres integrantes, con \emph{sprints} cortos hasta el 1 de junio de 2026 (fecha de entrega).
+\end{itemize}
+
+\subsection{Suposiciones y dependencias}
+
+\begin{itemize}[leftmargin=*]
+  \item Los alumnos cuentan con \emph{smartphone} con cámara y conexión a datos móviles o a la red Wi-Fi del campus.
+  \item Cada cafetería exhibirá el QR en un lugar visible (mesa, mostrador o cartel cercano).
+  \item Las autoridades académicas autorizan la operación del Sistema y proveerán las credenciales iniciales para los usuarios de tipo Autoridad.
+  \item Existe un responsable, por cafetería, encargado de cargar el menú del día antes del servicio.
+  \item Se asume disponibilidad eléctrica y de red razonable en el campus durante el horario de servicio.
+\end{itemize}
+
+% =====================================================================
+\section{Requerimientos funcionales}\label{sec:rf}
+% =====================================================================
+
+Los requerimientos funcionales describen \textit{qué debe hacer} el Sistema. Cada uno se identifica con la nomenclatura \textbf{RF-NN} y se presenta con el mismo formato.
+
+\reqfunc{RF-01}{Gestión del catálogo de cafeterías}
+  {El Sistema debe permitir al Administrador crear, consultar, actualizar y desactivar registros de cafeterías. Se cargarán inicialmente las seis (6) cafeterías del campus: Aithana, Fresno, Azul y Oro, CSAM, Kiosko 1 y Kiosko 2.}
+  {Administrador}
+  {Nombre, ubicación, estado (activa/inactiva).}
+  {Validar nombre único; persistir en la tabla \texttt{Cafeteria}; registrar acción en auditoría.}
+  {Cafetería registrada; listado actualizado.}
+  {Alta}
+
+\reqfunc{RF-02}{Registro del menú del día}
+  {El Sistema debe permitir registrar, para cada cafetería y fecha, la descripción del menú ofrecido.}
+  {Administrador o responsable de cafetería autenticado}
+  {Identificador de cafetería, fecha, descripción del menú.}
+  {Validar que no exista un menú duplicado para la misma cafetería y fecha; persistir en la tabla \texttt{Menu}; emitir automáticamente una Encuesta asociada.}
+  {Menú del día registrado y Encuesta lista para recibir respuestas.}
+  {Alta}
+
+\reqfunc{RF-03}{Generación de códigos QR}
+  {El Sistema debe generar dos clases de códigos QR: (a) uno permanente por cafetería, que redirige al menú del día vigente; y (b) uno dinámico por Encuesta, codificando un \emph{survey\_id} único.}
+  {Sistema (automático), supervisado por el Administrador}
+  {Identificador de cafetería o de menú.}
+  {Generar token; construir URL pública con el token; renderizar imagen QR descargable.}
+  {Imagen QR en formato PNG o SVG lista para imprimir.}
+  {Alta}
+
+\reqfunc{RF-04}{Acceso anónimo al formulario de satisfacción}
+  {Al escanear el QR, el Sistema debe abrir el formulario de la Encuesta activa correspondiente, sin requerir registro ni inicio de sesión por parte del alumno.}
+  {Alumno}
+  {URL embebida en el QR (\emph{survey\_id}).}
+  {Validar que la Encuesta exista y esté activa; cargar el formulario en menos de 2 segundos.}
+  {Formulario renderizado en el dispositivo del alumno.}
+  {Alta}
+
+\reqfunc{RF-05}{Captura de la respuesta de satisfacción}
+  {El Sistema debe registrar la calificación del alumno sobre el menú del día, en cuatro dimensiones evaluadas en escala de 1 a 5, más un comentario libre opcional.}
+  {Alumno}
+  {Sabor (1--5), porción (1--5), higiene (1--5), atención (1--5), comentario libre (texto, máx. 280 caracteres).}
+  {Validar rangos; calcular promedio simple; persistir en la tabla \texttt{Respuesta} con \emph{timestamp} y \emph{device\_hash}.}
+  {Mensaje de agradecimiento al alumno; respuesta almacenada.}
+  {Alta}
+
+\reqfunc{RF-06}{Prevención de respuestas duplicadas}
+  {El Sistema debe impedir que un mismo dispositivo responda más de una vez a la misma Encuesta dentro de una ventana mínima de una (1) hora.}
+  {Sistema (automático)}
+  {Cookie de sesión y/o hash de identificadores del dispositivo (\emph{device\_hash}).}
+  {Comparar contra respuestas previas a la misma Encuesta; rechazar con mensaje claro si se detecta duplicidad.}
+  {Respuesta aceptada o mensaje de rechazo no intrusivo.}
+  {Media}
+
+\reqfunc{RF-07}{Autenticación de autoridades y administradores}
+  {El Sistema debe permitir el inicio de sesión de Autoridades y Administradores mediante correo y contraseña, emitiendo un token JWT con expiración configurable (por defecto, 8 horas).}
+  {Autoridad, Administrador}
+  {Correo electrónico, contraseña.}
+  {Verificar credenciales contra la tabla \texttt{Usuario} (\emph{password\_hash} con \texttt{bcrypt}); emitir JWT firmado.}
+  {Token de sesión y acceso al panel correspondiente al rol.}
+  {Alta}
+
+\reqfunc{RF-08}{Tablero de resultados}
+  {El Sistema debe ofrecer a las Autoridades un tablero con resultados de satisfacción por cafetería, por fecha y por dimensión evaluada.}
+  {Autoridad}
+  {Rango de fechas, cafetería(s) seleccionada(s), dimensión.}
+  {Agregar respuestas (promedio, conteo, tendencias); renderizar gráficas y tablas.}
+  {Visualización web con métricas y gráficas.}
+  {Alta}
+
+\reqfunc{RF-09}{Exportación de reportes}
+  {El Sistema debe permitir descargar reportes consolidados en formatos PDF y CSV.}
+  {Autoridad}
+  {Mismos filtros del tablero (RF-08).}
+  {Renderizar plantilla de reporte; generar archivo PDF y archivo CSV; registrar la descarga en auditoría.}
+  {Archivo PDF y/o CSV con los resultados del rango solicitado.}
+  {Media}
+
+\reqfunc{RF-10}{Alertas por bajo nivel de satisfacción}
+  {El Sistema debe notificar (en el panel y, opcionalmente, por correo) cuando el promedio de satisfacción de una cafetería caiga por debajo de un umbral configurable, calculado sobre una ventana móvil de \emph{N} días.}
+  {Sistema (automático), Autoridad}
+  {Umbral (1--5), ventana de tiempo (días).}
+  {Recalcular promedios al cierre del día; comparar contra el umbral; emitir alerta si procede.}
+  {Notificación visible en el panel; correo opcional.}
+  {Media}
+
+\reqfunc{RF-11}{Registro de auditoría}
+  {El Sistema debe registrar las acciones administrativas sensibles (alta/baja/edición de cafeterías, menús y usuarios; descarga de reportes) con marca de tiempo y autor.}
+  {Sistema (automático)}
+  {Identificador del usuario autenticado, acción ejecutada, recurso afectado.}
+  {Insertar fila en la tabla \texttt{Auditoria}.}
+  {Bitácora consultable por el Administrador.}
+  {Media}
+
+% =====================================================================
+\section{Requerimientos no funcionales}\label{sec:rnf}
+% =====================================================================
+
+\subsection{Rendimiento}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{RNF-01.} El 95\,\% de las peticiones al formulario de satisfacción debe resolverse en menos de \textbf{2 segundos} con la red del campus en condiciones normales.
+  \item \textbf{RNF-02.} El Sistema debe soportar al menos \textbf{500 respuestas concurrentes} durante la hora pico (típicamente entre 13:30 y 15:00).
+\end{itemize}
+
+\subsection{Seguridad}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{RNF-03.} Toda comunicación cliente-servidor debe realizarse por \textbf{HTTPS}.
+  \item \textbf{RNF-04.} Las contraseñas de Autoridades y Administradores deben almacenarse como \emph{hash} usando \texttt{bcrypt} (con \emph{cost factor} $\geq 12$).
+  \item \textbf{RNF-05.} Los tokens JWT deben firmarse con un secreto rotado al menos cada semestre y expirar en un plazo máximo de 8 horas.
+  \item \textbf{RNF-06.} Todas las acciones administrativas sensibles deben quedar registradas en la bitácora de auditoría (RF-11).
+\end{itemize}
+
+\subsection{Usabilidad}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{RNF-07.} La PWA debe ser \emph{mobile-first} y el formulario debe poder completarse en \textbf{menos de 30 segundos} sin necesidad de \emph{scroll} innecesario en pantallas $\geq 5"$.
+  \item \textbf{RNF-08.} Los textos del formulario deben estar en español, con lenguaje claro y libre de tecnicismos.
+\end{itemize}
+
+\subsection{Disponibilidad}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{RNF-09.} El Sistema debe presentar una disponibilidad mínima del \textbf{99\,\%} en horario académico hábil (07:00--22:00, lunes a viernes).
+\end{itemize}
+
+\subsection{Mantenibilidad}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{RNF-10.} El código fuente debe respetar las guías de estilo \texttt{PEP\,8} para Python y disponer de \emph{type hints} en las firmas públicas.
+  \item \textbf{RNF-11.} La API debe exponer su documentación interactiva automáticamente mediante el generador integrado de FastAPI (\texttt{/docs}, OpenAPI 3).
+\end{itemize}
+
+\subsection{Privacidad y protección de datos}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{RNF-12.} La respuesta del alumno se recolecta de forma \textbf{anónima}; no se solicita identificación personal.
+  \item \textbf{RNF-13.} El \emph{device\_hash} usado para el control de duplicados se calcula como \emph{hash} salado y no es reversible a identificadores del dispositivo.
+\end{itemize}
+
+% =====================================================================
+\section{Diagramas del sistema}\label{sec:diagramas}
+% =====================================================================
+
+\subsection{Diagrama de casos de uso}
+
+\begin{center}
+  \includegraphics[width=0.95\linewidth,keepaspectratio]{diagramas/04-casos-uso.png}
+\end{center}
+
+\noindent Actores: \emph{Alumno} (acceso anónimo), \emph{Autoridad} (consulta y descarga reportes), \emph{Administrador} (gestión del catálogo, menús, QR y usuarios). Las flechas punteadas marcadas \texttt{include} denotan dependencia obligatoria respecto a \emph{Iniciar sesión} o a \emph{Generar QR}.
+
+\subsection{Diagrama de componentes}
+
+\begin{center}
+  \includegraphics[width=0.95\linewidth,keepaspectratio]{diagramas/02-componentes.png}
+\end{center}
+
+\noindent El Sistema se organiza en tres capas físicas (Cliente, Servidor de aplicación, Datos). La API REST de FastAPI orquesta los módulos internos (\emph{Auth}, \emph{QR}, \emph{Reportes}, \emph{Auditoría}) y es el único punto de entrada a PostgreSQL.
+
+\subsection{Diagrama de clases}
+
+\begin{center}
+  \includegraphics[width=0.95\linewidth,keepaspectratio]{diagramas/03-clases.png}
+\end{center}
+
+\noindent Modelo de dominio con seis clases principales y la enumeración \texttt{Rol}. Las cardinalidades expresan las relaciones declaradas en la Sección~\ref{sec:datos}.
+
+% =====================================================================
+\section{Modelo de datos}\label{sec:datos}
+% =====================================================================
+
+\begin{center}
+  \includegraphics[width=0.95\linewidth,keepaspectratio]{diagramas/01-er.png}
+\end{center}
+
+\vspace{4pt}
+A continuación se listan las entidades principales con sus atributos clave. Las relaciones se describen al final de la sección.
+
+\begin{longtable}{p{2.6cm} p{11cm}}
+  \toprule
+  \textbf{Entidad} & \textbf{Atributos principales} \\
+  \midrule
+  \endhead
+  \texttt{Cafeteria} & \texttt{id} (PK), \texttt{nombre}, \texttt{ubicacion}, \texttt{activo}. \\
+  \texttt{Menu}      & \texttt{id} (PK), \texttt{cafeteria\_id} (FK), \texttt{fecha}, \texttt{descripcion}. \\
+  \texttt{Encuesta}  & \texttt{id} (PK), \texttt{menu\_id} (FK), \texttt{fecha\_emision}, \texttt{qr\_token} (único), \texttt{activo}. \\
+  \texttt{Respuesta} & \texttt{id} (PK), \texttt{encuesta\_id} (FK), \texttt{sabor} (1--5), \texttt{porcion} (1--5), \texttt{higiene} (1--5), \texttt{atencion} (1--5), \texttt{comentario}, \texttt{timestamp}, \texttt{device\_hash}. \\
+  \texttt{Usuario}   & \texttt{id} (PK), \texttt{nombre}, \texttt{email} (único), \texttt{password\_hash}, \texttt{rol} (\emph{autoridad}/\emph{administrador}). \\
+  \texttt{Auditoria} & \texttt{id} (PK), \texttt{usuario\_id} (FK), \texttt{accion}, \texttt{recurso}, \texttt{timestamp}. \\
+  \bottomrule
+\end{longtable}
+
+\textbf{Relaciones:} una \texttt{Cafeteria} tiene muchos \texttt{Menu}; cada \texttt{Menu} origina una \texttt{Encuesta} activa por defecto; una \texttt{Encuesta} recibe muchas \texttt{Respuesta}; cada acción administrativa de un \texttt{Usuario} se registra como \texttt{Auditoria}.
+
+% =====================================================================
+\section{Criterios de aceptación}\label{sec:aceptacion}
+% =====================================================================
+
+\begin{longtable}{p{1.6cm} p{12cm}}
+  \toprule
+  \textbf{Requerimiento} & \textbf{Criterio observable} \\
+  \midrule
+  \endhead
+  RF-01 & El Administrador da de alta las 6 cafeterías del campus y aparecen listadas correctamente; un nombre repetido es rechazado. \\
+  RF-02 & Al cargar un menú para una cafetería en una fecha, queda registrado y se crea automáticamente una Encuesta activa. \\
+  RF-03 & Al solicitar el QR de una cafetería o de una encuesta, se descarga una imagen QR escaneable que abre la URL esperada. \\
+  RF-04 & Un alumno con un teléfono estándar escanea el QR y el formulario carga en menos de 2 segundos sin requerir login. \\
+  RF-05 & Una respuesta válida queda persistida en la tabla \texttt{Respuesta} y el alumno recibe el mensaje de agradecimiento. \\
+  RF-06 & Un segundo intento de respuesta desde el mismo dispositivo dentro de una hora es rechazado con un mensaje claro. \\
+  RF-07 & Una autoridad inicia sesión con credenciales válidas y obtiene un JWT; con credenciales inválidas el acceso es denegado. \\
+  RF-08 & El tablero muestra promedios y conteos por cafetería para el rango seleccionado, con respuesta de la consulta $\leq 2$ s. \\
+  RF-09 & La descarga genera un PDF y/o CSV con los mismos datos vistos en el tablero, y queda registrada en auditoría. \\
+  RF-10 & Al situar el umbral por encima del promedio actual de una cafetería, se dispara la alerta en el panel. \\
+  RF-11 & Cada acción administrativa sensible aparece en la bitácora con autor, recurso y \emph{timestamp}. \\
+  \bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Gestión de cambios}\label{sec:cambios}
+% =====================================================================
+
+Cualquier modificación posterior a este documento se registrará en la siguiente tabla y deberá ser aprobada por el equipo de desarrollo y comunicada al profesor del curso.
+
+\begin{longtable}{p{2.4cm} p{3.5cm} p{4cm} p{2.6cm} p{2.6cm}}
+  \toprule
+  \textbf{Fecha} & \textbf{Sección afectada} & \textbf{Cambio} & \textbf{Autor} & \textbf{Aprobado por} \\
+  \midrule
+  \endhead
+   & & & & \\
+   & & & & \\
+   & & & & \\
+  \bottomrule
+\end{longtable}
+
+% =====================================================================
+\section{Aprobación del documento}\label{sec:aprobacion}
+% =====================================================================
+
+\begin{longtable}{p{4.5cm} p{4cm} p{3cm} p{2cm}}
+  \toprule
+  \textbf{Nombre} & \textbf{Rol} & \textbf{Firma} & \textbf{Fecha} \\
+  \midrule
+  \endhead
+  Mijangos Pimienta, Pablo Adolfo & Integrante                      & & \\
+  Ortega Mendoza, Roman Yair      & Integrante / Líder del proyecto & & \\
+  Humberto [Apellido Apellido]    & Integrante                      & & \\
+  {[Nombre del profesor]}         & Profesor del curso              & & \\
+  \bottomrule
+\end{longtable}
+
+% =====================================================================
+\appendix
+\section{Plantilla rápida de requerimiento}
+% =====================================================================
+
+\begin{reqbox}
+\textbf{ID:}\\
+\textbf{Nombre:}\\
+\textbf{Descripción:}\\
+\textbf{Actor:}\\
+\textbf{Entradas:}\\
+\textbf{Proceso:}\\
+\textbf{Salidas:}\\
+\textbf{Prioridad:} Alta / Media / Baja
+\end{reqbox}
+
+% =====================================================================
+\section{Instrumento de la encuesta diagnóstica}
+% =====================================================================
+
+Como técnica de levantamiento de requerimientos se aplicó una \textbf{encuesta diagnóstica previa} a una muestra de estudiantes de la ENES Morelia, con el propósito de sustentar la problemática y dimensionar el comportamiento actual. El cuestionario se conformó por los siguientes ítems:
+
+\begin{enumerate}[leftmargin=*]
+  \item ¿En cuáles de las cafeterías del campus consumes con mayor frecuencia? (selección múltiple: Aithana, Fresno, Azul y Oro, CSAM, Kiosko 1, Kiosko 2).
+  \item ¿Con qué frecuencia consumes en cafeterías del campus? (Diaria / 3--4 veces por semana / 1--2 veces por semana / ocasional).
+  \item ¿Cómo calificas en general el sabor del menú? (Escala 1--5).
+  \item ¿Cómo calificas en general la porción servida? (Escala 1--5).
+  \item ¿Cómo calificas la higiene del servicio? (Escala 1--5).
+  \item ¿Cómo calificas la atención al usuario? (Escala 1--5).
+  \item ¿Has reportado alguna vez una queja o sugerencia sobre el servicio? (Sí / No).
+  \item Si respondiste Sí, ¿obtuviste respuesta? (Sí / No / Parcialmente).
+  \item ¿Estarías dispuesto a calificar el menú diario escaneando un código QR? (Sí / No / Tal vez).
+  \item Comentarios libres (texto abierto).
+\end{enumerate}
+
+Los resultados de esta encuesta se reportarán como anexo gráfico en la versión 1.0 del documento.
+
+% =====================================================================
+\section{Bitácora de observación directa}
+% =====================================================================
+
+Como segunda técnica de elicitación se realizaron sesiones de \textbf{observación directa} en las cafeterías del campus, en horarios de mayor afluencia (12:30--15:30). La siguiente tabla resume las observaciones; el detalle se incorporará en la versión 1.0.
+
+\begin{longtable}{p{2.3cm} p{2.8cm} p{2.3cm} p{2.6cm} p{4.2cm}}
+  \toprule
+  \textbf{Fecha} & \textbf{Cafetería} & \textbf{Horario} & \textbf{Observador} & \textbf{Hallazgos clave} \\
+  \midrule
+  \endhead
+   & Aithana       & & & \\
+   & Fresno        & & & \\
+   & Azul y Oro    & & & \\
+   & CSAM          & & & \\
+   & Kiosko 1      & & & \\
+   & Kiosko 2      & & & \\
+  \bottomrule
+\end{longtable}
+
+\end{document}

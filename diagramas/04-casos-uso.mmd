@@ -1,0 +1,39 @@
+---
+title: Diagrama de Casos de Uso — Sistema de Gestión de Cafeterías
+---
+flowchart LR
+    Alumno((Alumno))
+    Autoridad((Autoridad))
+    Admin((Administrador))
+
+    subgraph Sistema["Sistema de Gestión de Cafeterías"]
+        UC1([Responder encuesta])
+        UC2([Consultar tablero])
+        UC3([Descargar reporte PDF/CSV])
+        UC4([Configurar umbral de alerta])
+        UC5([Gestionar catálogo cafeterías])
+        UC6([Cargar menú diario])
+        UC7([Generar QR])
+        UC8([Gestionar usuarios])
+        UC9([Iniciar sesión])
+        UC10([Consultar auditoría])
+    end
+
+    Alumno --> UC1
+    Autoridad --> UC2
+    Autoridad --> UC3
+    Autoridad --> UC4
+    Autoridad --> UC9
+    Admin --> UC5
+    Admin --> UC6
+    Admin --> UC7
+    Admin --> UC8
+    Admin --> UC9
+    Admin --> UC10
+
+    UC2 -. include .-> UC9
+    UC3 -. include .-> UC9
+    UC5 -. include .-> UC9
+    UC6 -. include .-> UC9
+    UC6 -. include .-> UC7
+    UC8 -. include .-> UC9

@@ -1,0 +1,30 @@
+---
+title: Diagrama de Secuencia — Responder encuesta (RF-04 + RF-05 + RF-06)
+---
+sequenceDiagram
+    actor Alumno
+    participant PWA as PWA<br/>(navegador)
+    participant API as API REST<br/>(FastAPI)
+    participant DB as PostgreSQL
+
+    Alumno->>PWA: Escanear QR de la cafetería
+    PWA->>API: GET /encuestas/{qr_token}
+    API->>DB: SELECT encuesta WHERE token=? AND activo=true
+    DB-->>API: Encuesta (id, menu, dimensiones)
+    API-->>PWA: 200 OK + datos del formulario
+    PWA-->>Alumno: Render formulario (RF-04)
+
+    Alumno->>PWA: Completar y enviar calificación
+    PWA->>API: POST /respuestas {encuesta_id, sabor, porcion, ...}
+    API->>API: Validar rangos 1-5
+    API->>DB: SELECT respuesta WHERE encuesta_id=? AND device_hash=?
+
+    alt Sin duplicado
+        API->>DB: INSERT respuesta(...)
+        DB-->>API: id de nueva respuesta
+        API-->>PWA: 201 Created
+        PWA-->>Alumno: Mensaje de agradecimiento (RF-05)
+    else Duplicado (< 1h)
+        API-->>PWA: 409 Conflict
+        PWA-->>Alumno: "Ya registraste tu opinión" (RF-06)
+    end
